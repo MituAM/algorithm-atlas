@@ -1,0 +1,116 @@
+.editor {
+  display: grid;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.grid {
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 13px;
+}
+
+.grid th {
+  font-weight: 400;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.grid thead th {
+  text-align: center;
+  padding-bottom: 2px;
+}
+
+.grid thead th span {
+  display: block;
+}
+
+.grid tbody th {
+  text-align: right;
+  padding-right: 6px;
+}
+
+.cell {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.12s;
+}
+
+.cell input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.cell:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cell:hover {
+  border-color: var(--line-strong);
+}
+
+.on {
+  background: #dbe5f8;
+  border-color: #b8c9ee;
+}
+
+.on::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.matched {
+  background: #d4f1e4;
+  border-color: var(--flow-answer);
+}
+
+.matched::after {
+  background: var(--flow-answer);
+  inset: 8px;
+}
+
+.remove {
+  border: 0;
+  background: none;
+  color: var(--ink-faint);
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.remove:hover {
+  color: #b42318;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.actions button {
+  font-size: 13px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

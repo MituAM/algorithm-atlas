@@ -1,0 +1,118 @@
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-muted: #efeee9;
+  --ink: #1c2430;
+  --ink-soft: #4a5463;
+  --ink-faint: #646c79;
+  --line: #dddad2;
+  --line-strong: #c4c0b6;
+
+  --accent: #2a64cc; /* text-safe: at least 4.5:1 on every background */
+  --accent-ink: #ffffff;
+  --forward: #2f6fde;
+  --backward: #e4572e;
+  --path: #111827;
+  --good: #2e8b57;
+
+  /* Flow network diagrams */
+  --flow-idle: #b9bec7;
+  --flow-partial: #2f6fde;
+  --flow-full: #1c2430;
+  --flow-answer: #0e9f6e;
+  --flow-residual: #6b7686;
+  --flow-back: #e4572e;
+  --flow-level: #2f6fde;
+  --flow-dim: #dadde2;
+  --flow-path: #f59e0b;
+  --flow-s-side: #dce7fb;
+  --flow-t-side: #fbe3da;
+
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 2px rgb(28 36 48 / 0.06), 0 4px 16px rgb(28 36 48 / 0.06);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  /*
+   * Concrete font names rather than ui-monospace, which picks Cascadia Mono on
+   * Windows. Like Segoe UI it is a variable font, and every family/weight pair
+   * a page uses has to be built on first use: with five weights plus a
+   * variable monospace that cost ~400 ms of main-thread time on load. The app
+   * sticks to two weights, 400 and 600.
+   */
+  --font-mono: Menlo, Consolas, monospace;
+
+  --header-h: 56px;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--accent);
+}
+
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

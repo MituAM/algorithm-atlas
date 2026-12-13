@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+scripts/.cache/
+*.local
+.DS_Store
+
+# Personal deployment runbook (contains server details)
+DEPLOY_STEPS.txt

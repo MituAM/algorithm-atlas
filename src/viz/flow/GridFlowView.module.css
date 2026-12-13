@@ -1,0 +1,95 @@
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  font-family: var(--font-sans);
+}
+
+.paintable {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.cell {
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 0.5;
+}
+
+.foreground {
+  fill: var(--flow-partial);
+  fill-opacity: 0.32;
+}
+
+.sourceMark {
+  fill: var(--forward);
+  stroke: #fff;
+  stroke-width: 1;
+}
+
+.sinkMark {
+  fill: var(--backward);
+  stroke: #fff;
+  stroke-width: 1;
+}
+
+.across,
+.acrossFull {
+  stroke-linecap: round;
+}
+
+.across {
+  stroke: var(--flow-partial);
+  stroke-width: 2.5;
+}
+
+.acrossFull {
+  stroke: #fff;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.6));
+}
+
+.path polyline {
+  fill: none;
+  stroke: var(--flow-path);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 8 5;
+  animation: march 0.8s linear infinite;
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -13;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path polyline {
+    animation: none;
+  }
+}
+
+.pathStart {
+  fill: var(--forward);
+}
+
+.pathEnd {
+  fill: var(--backward);
+}
+
+.pathLabel {
+  fill: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.boundary {
+  fill: none;
+  stroke: #e11d48;
+  stroke-width: 3;
+  stroke-linecap: round;
+}

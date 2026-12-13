@@ -1,0 +1,32 @@
+.amount {
+  width: 44px;
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  text-align: right;
+}
+
+thead .amount {
+  display: block;
+  margin: 2px auto 0;
+  color: #b42318;
+}
+
+tbody .amount {
+  color: var(--good);
+}
+
+.amountHead {
+  font-size: 11px;
+  vertical-align: bottom;
+}
+
+.sum {
+  font-size: 13px;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}

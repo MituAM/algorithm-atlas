@@ -1,0 +1,122 @@
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+  user-select: none;
+}
+
+.edges path {
+  fill: none;
+  stroke-width: 1.6;
+}
+
+.idle path { stroke: var(--flow-idle); }
+.partial path { stroke: var(--flow-partial); stroke-width: 2.4; }
+.full path { stroke: var(--flow-full); stroke-width: 2.6; }
+.answer path { stroke: var(--flow-answer); stroke-width: 3.2; }
+.residual path { stroke: var(--flow-residual); }
+.back path { stroke: var(--flow-back); stroke-width: 2; }
+.level path { stroke: var(--flow-level); stroke-width: 2.4; }
+.dim path { stroke: var(--flow-dim); }
+
+.m_idle { fill: var(--flow-idle); }
+.m_partial { fill: var(--flow-partial); }
+.m_full { fill: var(--flow-full); }
+.m_answer { fill: var(--flow-answer); }
+.m_residual { fill: var(--flow-residual); }
+.m_back { fill: var(--flow-back); }
+.m_level { fill: var(--flow-level); }
+.m_dim { fill: var(--flow-dim); }
+.m_path { fill: var(--flow-path); }
+
+.path {
+  fill: none;
+  stroke: var(--flow-path);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 9 6;
+  animation: march 0.8s linear infinite;
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path {
+    animation: none;
+  }
+}
+
+.edgeLabel {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.node circle {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  transition: fill 0.2s;
+}
+
+.source circle {
+  fill: var(--forward);
+  stroke: var(--forward);
+}
+
+.sink circle {
+  fill: var(--backward);
+  stroke: var(--backward);
+}
+
+.sSide:not(.source) circle {
+  fill: var(--flow-s-side);
+}
+
+.tSide:not(.sink) circle {
+  fill: var(--flow-t-side);
+}
+
+.inside {
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--ink);
+}
+
+.source .inside,
+.sink .inside {
+  fill: #fff;
+}
+
+.outside {
+  font-size: 12.5px;
+  dominant-baseline: central;
+  fill: var(--ink);
+}
+
+.levelBadge {
+  font-size: 10px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--flow-level);
+}
+
+.mark {
+  fill: none !important;
+  stroke: var(--flow-answer) !important;
+  stroke-width: 2 !important;
+  stroke-dasharray: 4 3;
+}

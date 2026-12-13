@@ -1,0 +1,53 @@
+.plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.grid {
+  stroke: var(--line);
+}
+
+.gridMinor {
+  stroke: var(--line);
+  stroke-dasharray: 2 4;
+}
+
+.tickX,
+.tickY,
+.axisLabel,
+.axisLabelY {
+  font-size: 11px;
+  fill: var(--ink-faint);
+}
+
+.tickX,
+.axisLabel,
+.axisLabelY {
+  text-anchor: middle;
+}
+
+.tickY {
+  text-anchor: end;
+  dominant-baseline: central;
+}
+
+.predicted {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+  opacity: 0.7;
+}
+
+.measured {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+.point {
+  fill: currentColor;
+  stroke: #fff;
+  stroke-width: 1.5;
+}

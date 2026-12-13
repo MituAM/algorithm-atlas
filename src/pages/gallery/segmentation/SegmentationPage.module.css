@@ -1,0 +1,143 @@
+.solve {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.controls {
+  display: grid;
+  gap: 14px;
+}
+
+.brushes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.brushes button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.brushes i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+}
+
+.brushOn {
+  border-color: var(--ink) !important;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.slider {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.slider input {
+  width: 100%;
+  accent-color: var(--ink);
+}
+
+.small {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.canvasColumn {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.canvas {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 6px;
+}
+
+.caption {
+  margin: 0;
+  min-height: 3em;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 14px;
+  height: 6px;
+  border-radius: 2px;
+}
+
+.lgFg {
+  background: color-mix(in srgb, var(--flow-partial) 35%, #fff);
+  height: 12px !important;
+}
+
+.lgCut {
+  background: #e11d48;
+}
+
+.lgPath {
+  background: var(--flow-path);
+}
+
+.lgFlow {
+  background: var(--flow-partial);
+}
+
+.lgSource,
+.lgSink {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+}
+
+.lgSource {
+  background: var(--forward);
+}
+
+.lgSink {
+  background: var(--backward);
+}
+
+@media (max-width: 860px) {
+  .solve {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

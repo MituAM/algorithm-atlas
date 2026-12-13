@@ -1,0 +1,260 @@
+.page {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px 48px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 32px;
+  align-items: center;
+  padding: 56px 0 40px;
+}
+
+.kicker {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.heroText h1 {
+  font-size: clamp(36px, 6vw, 56px);
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+
+.lead {
+  font-size: 18px;
+  color: var(--ink-soft);
+  max-width: 54ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.primary:hover {
+  background: #2b3644;
+}
+
+.secondary {
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.secondary:hover {
+  border-color: var(--ink);
+}
+
+.heroGraph,
+.heroPlaceholder {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 520 / 380;
+}
+
+.road {
+  stroke: var(--line-strong);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.explored,
+.routeLine {
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.6s ease-out forwards;
+}
+
+.explored {
+  stroke: #9db8ec;
+  stroke-width: 3;
+}
+
+.routeLine {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+
+.node {
+  fill: var(--surface);
+  stroke: var(--ink-faint);
+  stroke-width: 2;
+  animation: settle 0.4s ease-out forwards;
+}
+
+.nodeA {
+  fill: var(--forward);
+}
+
+.nodeB {
+  fill: var(--backward);
+}
+
+.nodeLabel {
+  fill: #fff;
+  font: 600 12px var(--font-sans);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes settle {
+  to {
+    stroke: var(--forward);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explored,
+  .routeLine,
+  .node {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/*
+ * Below-the-fold sections are skipped by layout and paint until they near the
+ * viewport. Laying the whole page out up front was the single longest task on
+ * load (Lighthouse total blocking time); the intrinsic size reserves their
+ * height so the scrollbar and anchors stay put.
+ */
+.belowFold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+.sectionTitle {
+  font-size: 22px;
+  margin: 24px 0 16px;
+}
+
+.grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+.card h3 {
+  font-size: 18px;
+  margin: 6px 0;
+}
+
+.card p {
+  flex: 1;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.topic {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.cost {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.built {
+  margin-top: 32px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.columns h3 {
+  font-size: 15px;
+}
+
+.columns p {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.footer p {
+  margin-bottom: 6px;
+}
+
+.footer a {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 32px;
+    gap: 8px;
+  }
+  .heroGraph,
+  .heroPlaceholder {
+    max-width: 420px;
+    order: -1;
+  }
+}

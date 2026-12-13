@@ -1,0 +1,116 @@
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  padding: 4px 4px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table thead th {
+  font-weight: 400;
+  color: var(--ink-faint);
+  font-size: 12px;
+  text-align: center;
+}
+
+.table tbody th {
+  text-align: left;
+  font-weight: 400;
+}
+
+.selected th,
+.selected td {
+  background: var(--surface-muted);
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.pick input {
+  accent-color: var(--ink);
+  margin: 0;
+}
+
+.number {
+  width: 42px;
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  text-align: right;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.diag {
+  display: block;
+  text-align: center;
+  color: var(--ink-faint);
+}
+
+.alive {
+  color: var(--good);
+  font-size: 12px;
+}
+
+.out {
+  color: #b42318;
+  font-size: 12px;
+}
+
+.remove {
+  border: 0;
+  background: none;
+  color: var(--ink-faint);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.remove:hover {
+  color: #b42318;
+}
+
+.verdictAlive,
+.verdictOut {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.verdictAlive {
+  color: var(--good);
+}
+
+.verdictOut {
+  color: #b42318;
+}
+
+.small {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.trivial {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}

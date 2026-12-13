@@ -1,0 +1,94 @@
+/* Building blocks shared by the gallery pages' "Solve it" sections. */
+
+.solve {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.inputColumn {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.presets button {
+  font-size: 13px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.presets button:hover {
+  border-color: var(--line-strong);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+.answer {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 14px;
+}
+
+.answer ul {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+
+.answer li + li {
+  margin-top: 2px;
+}
+
+.big {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.big span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.figure {
+  margin: 16px 0 0;
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+}
+
+.figure figcaption {
+  font-size: 13px;
+  color: var(--ink-faint);
+  padding: 4px 6px 0;
+}
+
+/* For editors wider than the default input column. */
+.solveWide {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+@media (max-width: 860px) {
+  .solve,
+  .solveWide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

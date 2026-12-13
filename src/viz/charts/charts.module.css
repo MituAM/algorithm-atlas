@@ -1,0 +1,90 @@
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.tickX,
+.tickY,
+.axisLabel,
+.axisLabelY {
+  font-size: 10px;
+  fill: var(--ink-faint);
+}
+
+.tickX,
+.axisLabel {
+  text-anchor: middle;
+}
+
+.tickY {
+  text-anchor: end;
+  dominant-baseline: central;
+}
+
+.axisLabelY {
+  dominant-baseline: hanging;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.blocked {
+  fill: var(--surface-muted);
+}
+
+.marker {
+  stroke: var(--flow-path);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.dot {
+  fill: var(--flow-path);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.table {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.tableBody {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
+.tableAxisY {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.canvas {
+  width: 100%;
+  height: 170px;
+  image-rendering: pixelated;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.table figcaption {
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-align: center;
+}
